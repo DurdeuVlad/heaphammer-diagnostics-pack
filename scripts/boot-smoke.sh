@@ -3,7 +3,7 @@
 # every mod from CurseForge and checking its hash), boot a dedicated Fabric server,
 # and fail unless it reaches "Done" with the pinned HeapHammer version loaded.
 # Usage: scripts/boot-smoke.sh packs/<mc> <workdir>
-# Needs: java on PATH (17 for 1.16.5-1.20.1, 21 for 1.21.x), packwiz, curl, python3.
+# Needs: Java 21 on PATH (HeapHammer requests JAVA_21 mixins on every branch), packwiz, curl, python3.
 set -euo pipefail
 PACK_DIR="$(cd "$1" && pwd)"
 WORK="$(mkdir -p "$2" && cd "$2" && pwd)"
