@@ -2,6 +2,19 @@
 
 Durable decision log. Newest first. Status values: `decided`, `open`, `superseded`.
 
+## Implementation addendum: 2026-12-20 (drop 1.19.2 and 1.21.4)
+
+- **Decision:** remove `packs/1.19.2/` and `packs/1.21.4/`. The pack now ships
+  1.16.5, 1.18.2, 1.20.1 and 1.21.1, partly reversing the M3 expansion.
+- **Why:** HeapHammer stopped releasing for 1.19.2 and 1.21.4 after 1.1.0 (its
+  releases follow LTS lines: 1.21.1, 1.20.1, 1.18.2, 1.16.5 on Fabric). On
+  2026-12-20 CurseForge's live HeapHammer file list (1.1.1 onwards) had no file
+  for either version, so those packs could only pin a dead, never-fixed jar.
+  The pack is not published anywhere yet, so no server loses an update path.
+- **Revisit if:** HeapHammer ships new Fabric jars for 1.19.2 or 1.21.4. Restore
+  the directories from git history, run `scripts/update-heaphammer.sh`, and add
+  the versions back to the "Pack checks" boot matrix.
+
 ## Implementation addendum: 2026-12-20 (HeapHammer pins moved off 1.0.0, LF line endings, CI)
 
 - **Why:** every pack still pinned HeapHammer 1.0.0. The 1.21.1 pin was
@@ -15,8 +28,7 @@ Durable decision log. Newest first. Status values: `decided`, `open`, `supersede
   1.16.5 jar no longer references slf4j at all.
 - **No 1.2.1 exists for 1.19.2 or 1.21.4.** HeapHammer limited its releases to
   LTS lines after 1.1.0, and CurseForge's live file list starts at 1.1.1 and
-  has no 1.19.2 or 1.21.4 file. Those two packs are handled separately (see
-  the next addendum or the PR that introduced this entry).
+  has no 1.19.2 or 1.21.4 file. Those two packs were dropped (addendum above).
 - **index.toml hashes were computed over CRLF files.** The committed index
   hashes matched the `.pw.toml` files only with Windows CRLF line endings, so
   an install from the LF files GitHub serves would fail hash verification.

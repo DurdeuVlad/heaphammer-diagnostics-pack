@@ -16,10 +16,8 @@ chosen, and [Milestones.md](Milestones.md) for what "done" looks like.
 |---|---|---|---|
 | 1.16.5 | 0.15.11+ | 21 | `packs/1.16.5/` |
 | 1.18.2 | 0.15.11+ | 21 | `packs/1.18.2/` |
-| 1.19.2 | 0.15.11+ | 21 | `packs/1.19.2/` |
 | 1.20.1 | 0.15.11+ | 21 | `packs/1.20.1/` |
 | 1.21.1 | 0.19.5 | 21 | `packs/1.21.1/` |
-| 1.21.4 | 0.16.10+ | 21 | `packs/1.21.4/` |
 
 All versions require Java 21 (Eclipse Temurin 21 verified). HeapHammer's
 mixin configuration requests `JAVA_21` compatibility on all branches,
@@ -93,8 +91,10 @@ pin is the single source for both exports until that lands.
 M1 complete (1.21.1 verified): the five requested mods are pinned, the
 pack boots on a real Fabric 1.21.1 server, and the documented soak-test
 workflow produced both a HeapHammer verdict and a Spark profile. M3
-multi-version expansion complete — all 6 versions (1.16.5, 1.18.2,
-1.19.2, 1.20.1, 1.21.1, 1.21.4) boot-verified under Java 21. See
+multi-version expansion complete (6 versions boot-verified under Java 21 on
+HeapHammer 1.0.0). Since 2026-12-20 the pack ships 4 versions (1.16.5,
+1.18.2, 1.20.1, 1.21.1), the Fabric lines HeapHammer still releases; 1.19.2
+and 1.21.4 were dropped (Decision.md). See
 [Milestones.md](Milestones.md) and [Testing.md](Testing.md) for per-version
 verification receipts.
 
