@@ -16,7 +16,7 @@ chosen, and [Milestones.md](Milestones.md) for what "done" looks like.
 |---|---|---|---|
 | 1.16.5 | 0.15.11+ | 21 | `packs/1.16.5/` |
 | 1.18.2 | 0.15.11+ | 21 | `packs/1.18.2/` |
-| 1.20.1 | 0.15.11+ | 21 | `packs/1.20.1/` |
+| 1.20.1 | 0.16.10+ | 21 | `packs/1.20.1/` |
 | 1.21.1 | 0.19.5 | 21 | `packs/1.21.1/` |
 
 All versions require Java 21 (Eclipse Temurin 21 verified). HeapHammer's

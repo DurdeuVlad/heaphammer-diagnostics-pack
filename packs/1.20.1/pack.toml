@@ -10,5 +10,5 @@ hash-format = "sha256"
 hash = "943e13c03a96ffafd4c57a9e334d6953875fdbca504ae71625659eb29085f751"
 
 [versions]
-fabric = "0.15.11"
+fabric = "0.16.10"
 minecraft = "1.20.1"

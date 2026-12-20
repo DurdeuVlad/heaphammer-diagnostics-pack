@@ -25,7 +25,12 @@ Durable decision log. Newest first. Status values: `decided`, `open`, `supersede
   Fabric files from CurseForge (file IDs 9068046, 9068050, 9068048, 9068057;
   each pinned sha1 equals the matching GitHub release asset of v1.2.1). Still a
   single CurseForge source per mod, as in the M2-2 addendum. The 1.2.1 Fabric
-  1.16.5 jar no longer references slf4j at all.
+  1.16.5 jar still does not bundle slf4j-api, so the 1.16.5 pack still fails
+  to boot (Testing.md caveat); the fix belongs in HeapHammer.
+- **1.20.1 Fabric Loader 0.15.11 -> 0.16.10.** The pinned Fabric API
+  0.92.12+1.20.1 requires loader >=0.16.10; the earlier boot receipt used
+  loader 0.19.5 from the local server fixture, so the mismatch with `pack.toml`
+  was never exercised. Found by the new CI boot job.
 - **No 1.2.1 exists for 1.19.2 or 1.21.4.** HeapHammer limited its releases to
   LTS lines after 1.1.0, and CurseForge's live file list starts at 1.1.1 and
   has no 1.19.2 or 1.21.4 file. Those two packs were dropped (addendum above).

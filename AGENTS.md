@@ -10,8 +10,9 @@ Entry point for any AI agent (or human) picking up this repo cold.
   artifacts produced in dist/; platform submission pending — see
   PUBLISH-PROMPT.md for the Claude browser-extension handoff).
 - **HeapHammer pins (2026-12-20):** packs pin HeapHammer 1.2.1 where it
-  exists (1.16.5, 1.18.2, 1.20.1, 1.21.1). The old 1.16.5 slf4j caveat
-  applied to the 1.0.0 jar. `scripts/check_heaphammer_pins.py` and the
+  exists (1.16.5, 1.18.2, 1.20.1, 1.21.1). **1.16.5 still does not boot**:
+  HeapHammer 1.2.1 for 1.16.5 does not bundle slf4j-api (Testing.md). Do
+  not publish 1.16.5 until HeapHammer fixes it. `scripts/check_heaphammer_pins.py` and the
   "Pack checks" workflow keep pins current; see Decision.md.
 - The pack is now multi-version: each version lives in
   `packs/<version>/` with its own `pack.toml`, `index.toml`, and
