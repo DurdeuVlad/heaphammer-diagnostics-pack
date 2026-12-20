@@ -2,6 +2,32 @@
 
 Durable decision log. Newest first. Status values: `decided`, `open`, `superseded`.
 
+## Implementation addendum: 2026-12-20 (HeapHammer pins moved off 1.0.0, LF line endings, CI)
+
+- **Why:** every pack still pinned HeapHammer 1.0.0. The 1.21.1 pin was
+  `heaphammer-1.0.0-MC1.21.1-Fabric-NeoForge.jar`, the jar that crashes the
+  server on startup (HeapHammer issue #53, missing mixin package). The
+  1.16.5 1.0.0 jar also needed slf4j on the classpath (Testing.md caveat).
+- **Change:** 1.16.5, 1.18.2, 1.20.1 and 1.21.1 now pin the HeapHammer 1.2.1
+  Fabric files from CurseForge (file IDs 9068046, 9068050, 9068048, 9068057;
+  each pinned sha1 equals the matching GitHub release asset of v1.2.1). Still a
+  single CurseForge source per mod, as in the M2-2 addendum. The 1.2.1 Fabric
+  1.16.5 jar no longer references slf4j at all.
+- **No 1.2.1 exists for 1.19.2 or 1.21.4.** HeapHammer limited its releases to
+  LTS lines after 1.1.0, and CurseForge's live file list starts at 1.1.1 and
+  has no 1.19.2 or 1.21.4 file. Those two packs are handled separately (see
+  the next addendum or the PR that introduced this entry).
+- **index.toml hashes were computed over CRLF files.** The committed index
+  hashes matched the `.pw.toml` files only with Windows CRLF line endings, so
+  an install from the LF files GitHub serves would fail hash verification.
+  `.gitattributes` now forces LF for `*.toml`, and every index was rebuilt.
+- **Staleness guard:** `.github/workflows/pack-checks.yml` fails when any pack
+  pins an older HeapHammer than the newest release for its MC version
+  (`scripts/check_heaphammer_pins.py`, checked on every PR and weekly on main),
+  and boots a real dedicated server per pack, installed from CurseForge through
+  packwiz-installer (`scripts/boot-smoke.sh`). `.github/workflows/update-heaphammer.yml`
+  runs `packwiz update heaphammer` weekly or on demand and opens a PR.
+
 ## Implementation addendum — 2026-09-09 (M3: expand to 6 Fabric versions)
 
 - **D-004 superseded.** The pack now targets 6 Fabric MC versions instead of

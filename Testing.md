@@ -242,6 +242,9 @@ server port (25585) to avoid conflicts. Java 21 (Eclipse Temurin
   branch) — per AGENTS.md, the pack repo does not modify HeapHammer.
   The pack metadata itself is correct; the 1.16.5 pack should not be
   published until HeapHammer 1.16.5 ships a jar that bundles slf4j-api.
+  **Update 2026-12-20:** the pack now pins HeapHammer 1.2.1
+  (`heaphammer-1.16.5-fabric-1.2.1.jar`, file-id 9068046), which has no
+  slf4j references. The "Pack checks" CI boot job is the receipt.
 
 #### 1.18.2 — PASS
 

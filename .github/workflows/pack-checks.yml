@@ -1,0 +1,93 @@
+name: Pack checks
+
+# Catches the two ways this pack rots:
+#   1. a HeapHammer pin that is older than the newest HeapHammer release (the weekly
+#      run on main fails, which emails the repo owner);
+#   2. metadata that does not install or boot (every PR boots each pack for real).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to check
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  PACKWIZ_COMMIT: 170b22d78595 # github.com/packwiz/packwiz has no tags; pinned commit
+
+jobs:
+  metadata:
+    name: Index and HeapHammer pins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Install packwiz
+        run: go install github.com/packwiz/packwiz@${PACKWIZ_COMMIT}
+      - name: index.toml matches the files on disk
+        run: |
+          scripts/refresh-packs.sh
+          git diff --exit-code || { echo "::error::index.toml is out of date. Run scripts/refresh-packs.sh and commit."; exit 1; }
+      - name: Every pack pins the newest HeapHammer build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_heaphammer_pins.py --verify-hash
+
+  boot:
+    name: Boot ${{ matrix.pack }}
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { pack: "1.16.5", java: "17" }
+          - { pack: "1.18.2", java: "17" }
+          - { pack: "1.19.2", java: "17" }
+          - { pack: "1.20.1", java: "17" }
+          - { pack: "1.21.1", java: "21" }
+          - { pack: "1.21.4", java: "21" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - name: Skip packs that are not in this ref
+        id: present
+        run: test -f "packs/${{ matrix.pack }}/pack.toml" && echo "yes=true" >> "$GITHUB_OUTPUT" || echo "packs/${{ matrix.pack }} not present, skipping"
+      - uses: actions/setup-go@v5
+        if: steps.present.outputs.yes
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-java@v4
+        if: steps.present.outputs.yes
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Install packwiz
+        if: steps.present.outputs.yes
+        run: go install github.com/packwiz/packwiz@${PACKWIZ_COMMIT}
+      - name: Install from CurseForge and boot a dedicated server
+        if: steps.present.outputs.yes
+        run: scripts/boot-smoke.sh "packs/${{ matrix.pack }}" "$RUNNER_TEMP/server-${{ matrix.pack }}"
+      - name: Keep the server log
+        if: always() && steps.present.outputs.yes
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-log-${{ matrix.pack }}
+          path: ${{ runner.temp }}/server-${{ matrix.pack }}/server.log
+          if-no-files-found: ignore

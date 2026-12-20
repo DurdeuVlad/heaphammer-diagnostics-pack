@@ -9,9 +9,10 @@ Entry point for any AI agent (or human) picking up this repo cold.
   all 6 boot-verified under Java 21). **M2 is in progress** (12 export
   artifacts produced in dist/; platform submission pending — see
   PUBLISH-PROMPT.md for the Claude browser-extension handoff).
-- **Known caveat:** the 1.16.5 pack requires a HeapHammer jar fix
-  (bundle slf4j-api) before it can be published. See Testing.md for
-  details. The other 5 versions are publish-ready.
+- **HeapHammer pins (2026-12-20):** packs pin HeapHammer 1.2.1 where it
+  exists (1.16.5, 1.18.2, 1.20.1, 1.21.1). The old 1.16.5 slf4j caveat
+  applied to the 1.0.0 jar. `scripts/check_heaphammer_pins.py` and the
+  "Pack checks" workflow keep pins current; see Decision.md.
 - The pack is now multi-version: each version lives in
   `packs/<version>/` with its own `pack.toml`, `index.toml`, and
   `mods/`. Root-level docs (this file, Decision.md, README.md, etc.) are
