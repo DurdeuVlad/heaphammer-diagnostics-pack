@@ -44,7 +44,7 @@ jobs:
           ls own
       - name: Install Forge
         run: |
-          V=1.20.1-47.4.10
+          V=1.20.1-47.4.32
           curl -fsSL --retry 4 -o installer.jar "https://maven.minecraftforge.net/net/minecraftforge/forge/$V/forge-$V-installer.jar"
           java -jar installer.jar --installServer srv > installer.log 2>&1 || { tail -30 installer.log; exit 1; }
       - name: Boot and test

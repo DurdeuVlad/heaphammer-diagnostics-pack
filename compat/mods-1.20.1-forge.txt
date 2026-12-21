@@ -1,7 +1,7 @@
 # Popular Forge 1.20.1 mods, by Modrinth slug. Required dependencies are added automatically.
 create
 create-steam-n-rails
-create-crafts-additions
+createaddition
 farmers-delight
 geckolib
 mowzies-mobs
@@ -56,7 +56,6 @@ macaws-furniture
 macaws-roofs
 modernfix
 ferrite-core
-embeddium
 canary
 radium
 servercore
@@ -64,14 +63,13 @@ clumps
 chunky
 spark
 lithostitched
-betterend
 friends-and-foes-forge
 ars-nouveau
 irons-spells-n-spellbooks
 apotheosis
 upgrade-aquatic
 aquaculture
-vinery
+lets-do-vinery
 bountiful
 carry-on
 corpse
@@ -80,14 +78,11 @@ travelersbackpack
 ecologics
 serene-seasons
 ice-and-fire-dragons
-the-twilight-forest
-the-aether
-deeper-and-darker
+twilight-forest
+aether
 regions-unexplored
 better-combat
 simply-swords
 easy-npc
-ftb-chunks-forge
-ftb-quests-forge
 luckperms
 open-parties-and-claims
