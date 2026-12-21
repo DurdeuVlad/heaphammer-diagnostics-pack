@@ -7,7 +7,7 @@ license = "LGPL-3.0-only"
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "943e13c03a96ffafd4c57a9e334d6953875fdbca504ae71625659eb29085f751"
+hash = "e347cdd625b53d40c104ddf231fa27e3324a090acaac8f9dff4356027691c84c"
 
 [versions]
 fabric = "0.16.10"

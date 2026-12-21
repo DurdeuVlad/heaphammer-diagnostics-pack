@@ -245,8 +245,11 @@ server port (25585) to avoid conflicts. Java 21 (Eclipse Temurin
   **Update 2026-12-20:** still true for HeapHammer 1.2.1
   (`heaphammer-1.16.5-fabric-1.2.1.jar`, file-id 9068046). The "Pack
   checks" CI boot job fails with `NoClassDefFoundError:
-  org/slf4j/LoggerFactory` at `HeapHammer.<clinit>`. The 1.16.5 pack stays
-  unpublishable until HeapHammer bundles slf4j-api on that branch.
+  org/slf4j/LoggerFactory` at `HeapHammer.<clinit>`.
+  **Resolved 2026-12-21:** HeapHammer 1.2.2 bundles slf4j-api 1.7.36 and
+  log4j-slf4j-impl 2.8.1 (heaphammer#169). The pack pins
+  `heaphammer-1.16.5-fabric-1.2.2.jar` (file-id 10500052); the CI boot job
+  is the receipt.
 
 #### 1.18.2 — PASS
 
