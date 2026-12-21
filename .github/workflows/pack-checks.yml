@@ -46,6 +46,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/check_heaphammer_pins.py --verify-hash
+      - name: Build CurseForge modpack zips
+        run: scripts/export-curseforge.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: curseforge-modpack-zips
+          path: dist/*.zip
 
   boot:
     name: Boot ${{ matrix.pack }}
