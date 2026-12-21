@@ -12,7 +12,7 @@ metafile = true
 
 [[files]]
 file = "mods/heaphammer.pw.toml"
-hash = "b6bd2ae46f1d649e4ca327c4aef55c32254e2996037b990fb97bde3b4acc4e78"
+hash = "b24e35b47875f46570f2e0783f578ba7350ea7f2edd60cc942ad9d100dcc84aa"
 metafile = true
 
 [[files]]

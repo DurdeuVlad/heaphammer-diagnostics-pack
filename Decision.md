@@ -37,6 +37,10 @@ Durable decision log. Newest first. Status values: `decided`, `open`, `supersede
   1.18.2 and 1.20.1 with. Found by the new Java 17 boot jobs; fixed in
   heaphammer#177-#179. CurseForge gets 1.18.2, 1.20.1 and 1.21.1 only: the app
   launches 1.16.5 on Java 8, which HeapHammer (Java 17 bytecode) cannot run.
+- **2026-12-21: moved to HeapHammer 1.2.4, pack version 1.0.2** (CurseForge file
+  IDs 10505737, 10505740, 10505745, 10505758 for 1.16.5, 1.18.2, 1.20.1,
+  1.21.1). 1.2.4 makes `--explicit-gc=true` collect before each heap sample
+  (heaphammer#184); before, large heaps reported false SUSPICIOUS verdicts.
 - **1.20.1 Fabric Loader 0.15.11 -> 0.16.10.** The pinned Fabric API
   0.92.12+1.20.1 requires loader >=0.16.10; the earlier boot receipt used
   loader 0.19.5 from the local server fixture, so the mismatch with `pack.toml`
