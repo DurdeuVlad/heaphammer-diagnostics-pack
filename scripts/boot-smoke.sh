@@ -18,13 +18,16 @@ cd "$WORK"
 INSTALLER="$(curl -fsSL https://meta.fabricmc.net/v2/versions/installer | python3 -c 'import json,sys; print(next(i["version"] for i in json.load(sys.stdin) if i["stable"]))')"
 curl -fsSL -o fabric-server-launch.jar "https://meta.fabricmc.net/v2/versions/loader/$MC/$LOADER/$INSTALLER/server/jar"
 curl -fsSL -o packwiz-installer-bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
+# Fetch packwiz-installer ourselves: the bootstrap's own update check calls the
+# anonymous GitHub API, which rate-limits shared CI runners (HTTP 403).
+curl -fsSL -o packwiz-installer.jar https://github.com/packwiz/packwiz-installer/releases/latest/download/packwiz-installer.jar
 
 # Serve the pack over HTTP, as a host would, and install it server-side.
 (cd "$PACK_DIR" && exec "$PACKWIZ" serve --port 8080) > packwiz-serve.log 2>&1 &
 SERVE_PID=$!
 trap 'kill $SERVE_PID 2>/dev/null || true' EXIT
 for _ in $(seq 30); do curl -fs -o /dev/null http://localhost:8080/pack.toml && break; sleep 1; done
-java -jar packwiz-installer-bootstrap.jar -g -s server http://localhost:8080/pack.toml
+java -jar packwiz-installer-bootstrap.jar --bootstrap-no-update --bootstrap-main-jar packwiz-installer.jar -g -s server http://localhost:8080/pack.toml
 ls -1 mods
 
 echo "eula=true" > eula.txt
