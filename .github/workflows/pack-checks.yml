@@ -54,15 +54,22 @@ jobs:
           path: dist/*.zip
 
   boot:
-    name: Boot ${{ matrix.pack }}
+    name: Boot ${{ matrix.pack }} on Java ${{ matrix.java }}
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # Java 21 for every pack: HeapHammer's mixin config requests JAVA_21 on all
-        # branches (README "Supported versions").
+        # Java 21 boots every pack. Java 17 is what the CurseForge app picks for
+        # 1.18.2 and 1.20.1 (Mojang's javaVersion for those releases), so those
+        # packs must also boot on it for players who install through the app.
         pack: ["1.16.5", "1.18.2", "1.20.1", "1.21.1"]
+        java: ["21"]
+        include:
+          - pack: "1.18.2"
+            java: "17"
+          - pack: "1.20.1"
+            java: "17"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,17 +86,17 @@ jobs:
         if: steps.present.outputs.yes
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: ${{ matrix.java }}
       - name: Install packwiz
         if: steps.present.outputs.yes
         run: go install github.com/packwiz/packwiz@${PACKWIZ_COMMIT}
       - name: Install from CurseForge and boot a dedicated server
         if: steps.present.outputs.yes
-        run: scripts/boot-smoke.sh "packs/${{ matrix.pack }}" "$RUNNER_TEMP/server-${{ matrix.pack }}"
+        run: scripts/boot-smoke.sh "packs/${{ matrix.pack }}" "$RUNNER_TEMP/server-${{ matrix.pack }}-${{ matrix.java }}"
       - name: Keep the server log
         if: always() && steps.present.outputs.yes
         uses: actions/upload-artifact@v4
         with:
-          name: server-log-${{ matrix.pack }}
-          path: ${{ runner.temp }}/server-${{ matrix.pack }}/server.log
+          name: server-log-${{ matrix.pack }}-java${{ matrix.java }}
+          path: ${{ runner.temp }}/server-${{ matrix.pack }}-${{ matrix.java }}/server.log
           if-no-files-found: ignore
