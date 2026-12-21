@@ -58,7 +58,6 @@ modernfix
 ferrite-core
 canary
 radium
-servercore
 clumps
 chunky
 spark
@@ -78,7 +77,6 @@ travelersbackpack
 ecologics
 serene-seasons
 ice-and-fire-dragons
-twilight-forest
 aether
 regions-unexplored
 better-combat
