@@ -1,5 +1,5 @@
 [
- {"file": "01-suspicious.jpg", "title": "A leak shows up as SUSPICIOUS", "description": "Memory that climbs every cycle gets a slope, an R² and a replay line. This run: +266 MB per cycle in 62 seconds."},
+ {"file": "01-suspicious.jpg", "title": "A leak shows up as SUSPICIOUS", "description": "Memory that climbs every cycle gets a slope, an R² and a replay line. This run: +13.35 MB per cycle in 15 seconds."},
  {"file": "02-entities.jpg", "title": "Soak tests with real workloads", "description": "HeapHammer spawns seeded mob swarms, block entities and chunk loads, then checks what memory stays behind."},
  {"file": "03-diff.jpg", "title": "Before and after, side by side", "description": "/hh report diff compares two runs, so you see exactly what one added mod changed."},
  {"file": "04-doctor.jpg", "title": "Ready check before you test", "description": "/hh doctor shows server status, loaded chunks and any test tickets still held, before you start a run."},
