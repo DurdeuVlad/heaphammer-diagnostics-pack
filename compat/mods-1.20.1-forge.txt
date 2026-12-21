@@ -56,7 +56,6 @@ macaws-furniture
 macaws-roofs
 modernfix
 ferrite-core
-canary
 radium
 clumps
 chunky
