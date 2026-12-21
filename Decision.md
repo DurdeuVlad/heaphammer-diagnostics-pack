@@ -2,6 +2,52 @@
 
 Durable decision log. Newest first. Status values: `decided`, `open`, `superseded`.
 
+## Implementation addendum: 2026-12-20 (drop 1.19.2 and 1.21.4)
+
+- **Decision:** remove `packs/1.19.2/` and `packs/1.21.4/`. The pack now ships
+  1.16.5, 1.18.2, 1.20.1 and 1.21.1, partly reversing the M3 expansion.
+- **Why:** HeapHammer stopped releasing for 1.19.2 and 1.21.4 after 1.1.0 (its
+  releases follow LTS lines: 1.21.1, 1.20.1, 1.18.2, 1.16.5 on Fabric). On
+  2026-12-20 CurseForge's live HeapHammer file list (1.1.1 onwards) had no file
+  for either version, so those packs could only pin a dead, never-fixed jar.
+  The pack is not published anywhere yet, so no server loses an update path.
+- **Revisit if:** HeapHammer ships new Fabric jars for 1.19.2 or 1.21.4. Restore
+  the directories from git history, run `scripts/update-heaphammer.sh`, and add
+  the versions back to the "Pack checks" boot matrix.
+
+## Implementation addendum: 2026-12-20 (HeapHammer pins moved off 1.0.0, LF line endings, CI)
+
+- **Why:** every pack still pinned HeapHammer 1.0.0. The 1.21.1 pin was
+  `heaphammer-1.0.0-MC1.21.1-Fabric-NeoForge.jar`, the jar that crashes the
+  server on startup (HeapHammer issue #53, missing mixin package). The
+  1.16.5 1.0.0 jar also needed slf4j on the classpath (Testing.md caveat).
+- **Change:** 1.16.5, 1.18.2, 1.20.1 and 1.21.1 now pin the HeapHammer 1.2.1
+  Fabric files from CurseForge (file IDs 9068046, 9068050, 9068048, 9068057;
+  each pinned sha1 equals the matching GitHub release asset of v1.2.1). Still a
+  single CurseForge source per mod, as in the M2-2 addendum. The 1.2.1 Fabric
+  1.16.5 jar still does not bundle slf4j-api, so the 1.16.5 pack still fails
+  to boot (Testing.md caveat); the fix belongs in HeapHammer.
+- **2026-12-21: moved to HeapHammer 1.2.2** (CurseForge file IDs 10500052,
+  10500042, 10500046, 10500059 for 1.16.5, 1.18.2, 1.20.1, 1.21.1), which
+  bundles slf4j on 1.16.5 (heaphammer#169) and fixes seven workload bugs.
+- **1.20.1 Fabric Loader 0.15.11 -> 0.16.10.** The pinned Fabric API
+  0.92.12+1.20.1 requires loader >=0.16.10; the earlier boot receipt used
+  loader 0.19.5 from the local server fixture, so the mismatch with `pack.toml`
+  was never exercised. Found by the new CI boot job.
+- **No 1.2.1 exists for 1.19.2 or 1.21.4.** HeapHammer limited its releases to
+  LTS lines after 1.1.0, and CurseForge's live file list starts at 1.1.1 and
+  has no 1.19.2 or 1.21.4 file. Those two packs were dropped (addendum above).
+- **index.toml hashes were computed over CRLF files.** The committed index
+  hashes matched the `.pw.toml` files only with Windows CRLF line endings, so
+  an install from the LF files GitHub serves would fail hash verification.
+  `.gitattributes` now forces LF for `*.toml`, and every index was rebuilt.
+- **Staleness guard:** `.github/workflows/pack-checks.yml` fails when any pack
+  pins an older HeapHammer than the newest release for its MC version
+  (`scripts/check_heaphammer_pins.py`, checked on every PR and weekly on main),
+  and boots a real dedicated server per pack, installed from CurseForge through
+  packwiz-installer (`scripts/boot-smoke.sh`). `.github/workflows/update-heaphammer.yml`
+  runs `packwiz update heaphammer` weekly or on demand and opens a PR.
+
 ## Implementation addendum — 2026-09-09 (M3: expand to 6 Fabric versions)
 
 - **D-004 superseded.** The pack now targets 6 Fabric MC versions instead of

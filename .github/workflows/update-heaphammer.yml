@@ -1,0 +1,64 @@
+name: Update HeapHammer pins
+
+# Opens (or refreshes) a PR that moves every pack to the newest HeapHammer file on
+# CurseForge. Runs weekly, on demand, and when the HeapHammer repo sends a
+# repository_dispatch of type "heaphammer-released" (needs a token with access to
+# this repo stored in the HeapHammer repo; optional).
+#
+# One-time repo setting: Settings > Actions > General > "Allow GitHub Actions to
+# create and approve pull requests" must be on, or the PR step fails.
+on:
+  schedule:
+    - cron: "43 6 * * 1" # Mondays 06:43 UTC, after Pack checks
+  workflow_dispatch:
+  repository_dispatch:
+    types: [heaphammer-released]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  PACKWIZ_COMMIT: 170b22d78595
+  BRANCH: bot/update-heaphammer
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.pr.outputs.pull-request-operation != '' && steps.pr.outputs.pull-request-operation != 'none' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Install packwiz
+        run: go install github.com/packwiz/packwiz@${PACKWIZ_COMMIT}
+      - name: Pull newest HeapHammer files from CurseForge
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: scripts/update-heaphammer.sh
+      - name: Open or update the PR
+        id: pr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: ${{ env.BRANCH }}
+          commit-message: "fix(packs): update HeapHammer pins to the newest CurseForge files"
+          title: "fix(packs): update HeapHammer pins"
+          body: |
+            Automated by `.github/workflows/update-heaphammer.yml` (`scripts/update-heaphammer.sh`).
+
+            The pin check passed with `--verify-hash` (every pinned sha1 equals the HeapHammer GitHub release jar).
+            The server boot test for this branch runs in the same workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            Do not merge unless every "Boot" job there is green.
+          delete-branch: true
+
+  # PRs opened with GITHUB_TOKEN do not trigger pull_request workflows, so boot-test
+  # the bot branch here instead.
+  checks:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/pack-checks.yml
+    with:
+      ref: bot/update-heaphammer

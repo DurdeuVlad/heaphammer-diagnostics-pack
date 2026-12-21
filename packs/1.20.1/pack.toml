@@ -7,8 +7,8 @@ license = "LGPL-3.0-only"
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "30054b9dfc7d366e33cfd71ab9dd3514318dd5291791052ed2665a9fc2781991"
+hash = "e347cdd625b53d40c104ddf231fa27e3324a090acaac8f9dff4356027691c84c"
 
 [versions]
-fabric = "0.15.11"
+fabric = "0.16.10"
 minecraft = "1.20.1"

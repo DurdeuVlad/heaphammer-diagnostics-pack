@@ -1,0 +1,4 @@
+# packwiz hashes files byte for byte, so a CRLF checkout on Windows
+# produces index.toml hashes that do not match the LF files GitHub serves.
+*.toml text eol=lf
+*.sh text eol=lf

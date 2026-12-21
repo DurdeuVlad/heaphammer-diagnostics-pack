@@ -71,12 +71,19 @@ Decision.md entries — do not submit a PR that silently swaps a mod.
 
 ### Bumping a mod version
 
+For HeapHammer, run `scripts/update-heaphammer.sh` (or trigger the
+"Update HeapHammer pins" workflow), which does steps 1 to 3 for every pack
+and then verifies the pins. For any other mod:
+
 1. Update the relevant `packs/<version>/mods/<mod>.pw.toml` with the new
-   file hash and CurseForge file ID.
-2. Run `packwiz refresh --pack-file packs/<version>/pack.toml --meta-folder-base packs/<version>` to update `index.toml`.
-3. Restore `license = "LGPL-3.0-only"` in `pack.toml` if `packwiz refresh`
-   removed it.
-4. Boot-test the affected version (see §4).
+   file hash and CurseForge file ID (or run `packwiz update <mod>` in
+   `packs/<version>/`).
+2. Run `scripts/refresh-packs.sh packs/<version>` to rebuild `index.toml`.
+3. The script restores `license = "LGPL-3.0-only"` in `pack.toml`, which
+   `packwiz refresh` strips.
+4. Boot-test the affected version (see §4). The "Pack checks" workflow does
+   this on every PR by installing the pack from CurseForge and booting a
+   dedicated server.
 
 ### Adding a new Minecraft version
 
