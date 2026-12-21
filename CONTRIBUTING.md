@@ -161,3 +161,15 @@ excuse for a broken pack or a scope violation.
 - FerriteCore is licensed under LGPL-3.0.
 - Krypton is licensed under the Apache License 2.0.
 - Fabric API is licensed under Apache 2.0.
+
+---
+
+## Releasing on CurseForge
+
+1. Bump `version` in every `packs/<mc>/pack.toml` and run `scripts/refresh-packs.sh`.
+2. Run `scripts/export-curseforge.sh` (or download the `curseforge-modpack-zips`
+   artifact from the "Pack checks" run on `main`). It writes
+   `dist/heaphammer-diagnostics-pack-<mc>-<version>.zip` and fails if a mod lacks
+   CurseForge IDs or a jar would be bundled.
+3. Upload each zip to the CurseForge project as a Release for its Minecraft
+   version with the Fabric loader.

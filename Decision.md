@@ -30,6 +30,13 @@ Durable decision log. Newest first. Status values: `decided`, `open`, `supersede
 - **2026-12-21: moved to HeapHammer 1.2.2** (CurseForge file IDs 10500052,
   10500042, 10500046, 10500059 for 1.16.5, 1.18.2, 1.20.1, 1.21.1), which
   bundles slf4j on 1.16.5 (heaphammer#169) and fixes seven workload bugs.
+- **2026-12-21: moved to HeapHammer 1.2.3, pack version 1.0.1** (CurseForge file
+  IDs 10500773, 10500778, 10500775, 10500786 for 1.16.5, 1.18.2, 1.20.1,
+  1.21.1). 1.2.2 and older Fabric 1.16.5/1.18.2/1.20.1 jars asked Mixin for
+  JAVA_21 and crashed on Java 17, which is what the CurseForge app launches
+  1.18.2 and 1.20.1 with. Found by the new Java 17 boot jobs; fixed in
+  heaphammer#177-#179. CurseForge gets 1.18.2, 1.20.1 and 1.21.1 only: the app
+  launches 1.16.5 on Java 8, which HeapHammer (Java 17 bytecode) cannot run.
 - **1.20.1 Fabric Loader 0.15.11 -> 0.16.10.** The pinned Fabric API
   0.92.12+1.20.1 requires loader >=0.16.10; the earlier boot receipt used
   loader 0.19.5 from the local server fixture, so the mismatch with `pack.toml`

@@ -1,7 +1,7 @@
 # HeapHammer Diagnostics Pack
 
 A Fabric Minecraft modpack for server admins: a one-install soak-test
-toolkit combining [HeapHammer](https://github.com/dwurdy/HeapHammer)
+toolkit combining [HeapHammer](https://www.curseforge.com/minecraft/mc-mods/heaphammer)
 (on-demand memory-leak detector) with a profiler and a small set of
 tested-safe optimizers, so a SUSPICIOUS verdict comes with a flame graph
 attached instead of just a string.
@@ -14,15 +14,16 @@ chosen, and [Milestones.md](Milestones.md) for what "done" looks like.
 
 | MC Version | Fabric Loader | Java | Pack directory |
 |---|---|---|---|
-| 1.16.5 | 0.15.11+ | 21 | `packs/1.16.5/` |
-| 1.18.2 | 0.15.11+ | 21 | `packs/1.18.2/` |
-| 1.20.1 | 0.16.10+ | 21 | `packs/1.20.1/` |
+| 1.16.5 | 0.15.11+ | 17+ | `packs/1.16.5/` |
+| 1.18.2 | 0.15.11+ | 17+ | `packs/1.18.2/` |
+| 1.20.1 | 0.16.10+ | 17+ | `packs/1.20.1/` |
 | 1.21.1 | 0.19.5 | 21 | `packs/1.21.1/` |
 
-All versions require Java 21 (Eclipse Temurin 21 verified). HeapHammer's
-mixin configuration requests `JAVA_21` compatibility on all branches,
-including 1.16.5–1.20.1, so Java 17 is insufficient despite those Minecraft
-versions originally shipping on Java 8 or 17.
+CI boots every pack on Java 21, and 1.18.2 and 1.20.1 also on Java 17 (the
+Java the CurseForge app uses for them). HeapHammer before 1.2.3 required Java
+21 on every version. On CurseForge (project 1891840) the pack ships for
+1.18.2, 1.20.1 and 1.21.1; 1.16.5 is GitHub-only because the CurseForge app
+launches 1.16.5 on Java 8.
 
 Forge versions (1.7.10, 1.12.2) are not supported — the optimizer mods
 (Lithium, Krypton, FerriteCore) are Fabric-only (see Decision.md D-003,

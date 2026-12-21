@@ -5,8 +5,10 @@ name: Update HeapHammer pins
 # repository_dispatch of type "heaphammer-released" (needs a token with access to
 # this repo stored in the HeapHammer repo; optional).
 #
-# One-time repo setting: Settings > Actions > General > "Allow GitHub Actions to
-# create and approve pull requests" must be on, or the PR step fails.
+# It pushes the update to bot/update-heaphammer and opens (or comments on) an
+# issue with a one-click "create PR" link, so it needs no repo setting change:
+# GITHUB_TOKEN may not open PRs unless "Allow GitHub Actions to create and approve
+# pull requests" is on, but it may always push branches and write issues.
 on:
   schedule:
     - cron: "43 6 * * 1" # Mondays 06:43 UTC, after Pack checks
@@ -16,7 +18,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 
 env:
   PACKWIZ_COMMIT: 170b22d78595
@@ -26,7 +28,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     outputs:
-      changed: ${{ steps.pr.outputs.pull-request-operation != '' && steps.pr.outputs.pull-request-operation != 'none' }}
+      changed: ${{ steps.pr.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -39,23 +41,36 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: scripts/update-heaphammer.sh
-      - name: Open or update the PR
+      - name: Push the update branch and announce it
         id: pr
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: ${{ env.BRANCH }}
-          commit-message: "fix(packs): update HeapHammer pins to the newest CurseForge files"
-          title: "fix(packs): update HeapHammer pins"
-          body: |
-            Automated by `.github/workflows/update-heaphammer.yml` (`scripts/update-heaphammer.sh`).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "HeapHammer pins are already current."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git commit -qam "fix(packs): update HeapHammer pins to the newest CurseForge files"
+          git push --force origin "$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          title="HeapHammer update ready for the pack"
+          body="\`scripts/update-heaphammer.sh\` moved the HeapHammer pins on \`$BRANCH\`.
 
-            The pin check passed with `--verify-hash` (every pinned sha1 equals the HeapHammer GitHub release jar).
-            The server boot test for this branch runs in the same workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-            Do not merge unless every "Boot" job there is green.
-          delete-branch: true
+          - Diff and one-click PR: ${{ github.server_url }}/${{ github.repository }}/compare/main...$BRANCH?expand=1
+          - Pin check and server boot tests for that branch: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          num=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$num" ]; then
+            gh api "repos/${{ github.repository }}/issues/$num/comments" -f body="$body" >/dev/null
+          else
+            gh api "repos/${{ github.repository }}/issues" -f title="$title" -f body="$body" >/dev/null
+          fi
 
-  # PRs opened with GITHUB_TOKEN do not trigger pull_request workflows, so boot-test
-  # the bot branch here instead.
+  # Pushes made with GITHUB_TOKEN do not trigger other workflows, so boot-test the
+  # bot branch here.
   checks:
     needs: update
     if: needs.update.outputs.changed == 'true'
