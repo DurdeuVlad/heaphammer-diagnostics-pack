@@ -1,13 +1,13 @@
 name = "HeapHammer Diagnostics Pack"
 author = "dwurdy"
-version = "1.0.1"
+version = "1.0.2"
 pack-format = "packwiz:1.1.0"
 license = "LGPL-3.0-only"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "ecee9a927b281f2dda2a32241c9891407d32f35f18e233110da60c4b65ebe1f2"
+hash = "8d3cd8eda0efe654488573adebbfb3c3af902089ffc36e58fa2763318ad235a5"
 
 [versions]
 fabric = "0.19.5"
