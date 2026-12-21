@@ -1,0 +1,51 @@
+name: Combined pack test 1.20.1
+
+# Runs HeapHammer, Gatehouse, Create: Contour and Dwurdy Sharks together with popular
+# third-party mods on a real Forge 1.20.1 server. Jars are downloaded for the run only
+# and never uploaded.
+on:
+  push:
+    branches: [feat/project-thread-t47smt]
+    paths: ["compat/**", ".github/workflows/compat-1.20.1.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: DurdeuVlad/dwurdy-sharks
+          ref: "1.20.1"
+          path: sharks
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Build Dwurdy Sharks 1.20.1
+        run: cd sharks && chmod +x gradlew && ./gradlew assemble --no-daemon -q && ls -l build/libs
+      - name: Collect the mods
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p own srv/mods
+          cp sharks/build/libs/*-forge.jar own/
+          gh release download -R DurdeuVlad/heaphammer v1.2.4 -p 'heaphammer-1.20.1-forge-*.jar' -D own
+          gh release download -R DurdeuVlad/GatehouseMC v1.2.2 -p 'gatehousemc-forge-mc1.20.1-*.jar' -D own
+          gh release download -R DurdeuVlad/create-contour v0.5.0-alpha-mc1.20.1 -p '*.jar' -D own
+          python3 compat/fetch_mods.py compat/mods-1.20.1-forge.txt 1.20.1 forge srv/mods
+          while read -r g; do [ -z "$g" ] || rm -fv srv/mods/$g; done < compat/exclude.txt
+          cp own/*.jar srv/mods/
+          ls own
+      - name: Install Forge
+        run: |
+          V=1.20.1-47.4.10
+          curl -fsSL --retry 4 -o installer.jar "https://maven.minecraftforge.net/net/minecraftforge/forge/$V/forge-$V-installer.jar"
+          java -jar installer.jar --installServer srv > installer.log 2>&1 || { tail -30 installer.log; exit 1; }
+      - name: Boot and test
+        run: compat/run-forge.sh srv own
