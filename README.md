@@ -1,7 +1,7 @@
 # HeapHammer Diagnostics Pack
 
 A Fabric Minecraft modpack for server admins: a one-install soak-test
-toolkit combining [HeapHammer](https://github.com/dwurdy/HeapHammer)
+toolkit combining [HeapHammer](https://www.curseforge.com/minecraft/mc-mods/heaphammer)
 (on-demand memory-leak detector) with a profiler and a small set of
 tested-safe optimizers, so a SUSPICIOUS verdict comes with a flame graph
 attached instead of just a string.
