@@ -2,8 +2,6 @@
 
 Your server ran fine for a week, then started eating RAM and stuttering. Which of your 200 mods did it? **HeapHammer Diagnostics Pack** gives you the tools to find out in minutes instead of waiting days for it to happen again: a leak detector, a profiler and a small set of safe optimizers, tested together on every supported version.
 
-![Find the mod that leaks](https://media.forgecdn.net/PLACEHOLDER)
-
 ## How to find the leaking mod
 
 1. **Baseline.** Start the pack as it ships, open a world (or a dedicated server), and run a soak test: `/hh run chunks --iterations=5`. Expect **PASS**.
@@ -39,7 +37,13 @@ Other workloads: `/hh run entities` (mob farm swarms), `/hh run blockentities` (
 
 ## Supported versions
 
-VERSIONS_TABLE
+| Minecraft | Loader | Java |
+| --- | --- | --- |
+| 1.21.1 | Fabric 0.19.5 | 21 |
+| 1.20.1 | Fabric 0.16.10 | 17 or newer |
+| 1.18.2 | Fabric 0.15.11 | 17 or newer |
+
+A 1.16.5 version exists for dedicated servers on Java 17 or newer: install it from [GitHub](https://github.com/DurdeuVlad/heaphammer-diagnostics-pack) with packwiz. It is not offered here because the CurseForge app starts 1.16.5 on Java 8.
 
 Every version boots a real dedicated server with HeapHammer loaded in automated tests on each change and every week. HeapHammer is updated in the pack as soon as a new release is out.
 
