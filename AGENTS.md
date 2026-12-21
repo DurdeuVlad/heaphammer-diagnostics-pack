@@ -7,10 +7,9 @@ Entry point for any AI agent (or human) picking up this repo cold.
 - **M1 is complete** (1.21.1 verified with soak test). **M3 is complete**
   (6 Fabric versions: 1.16.5, 1.18.2, 1.19.2, 1.20.1, 1.21.1, 1.21.4 —
   all 6 boot-verified under Java 21). **M2 is in progress** (12 export
-  artifacts produced in dist/; platform submission pending — see
-  PUBLISH-PROMPT.md for the Claude browser-extension handoff).
+  artifacts produced in dist/; published on CurseForge as project 1891840; see CONTRIBUTING.md).
 - **HeapHammer pins (2026-12-21):** all 4 packs (1.16.5, 1.18.2, 1.20.1,
-  1.21.1) pin HeapHammer 1.2.2, which fixes the 1.16.5 slf4j crash. `scripts/check_heaphammer_pins.py` and the
+  1.21.1) pin HeapHammer 1.2.3 (1.2.2 fixed the 1.16.5 slf4j crash, 1.2.3 the Java 17 mixin crash). `scripts/check_heaphammer_pins.py` and the
   "Pack checks" workflow keep pins current; see Decision.md.
 - The pack is now multi-version: each version lives in
   `packs/<version>/` with its own `pack.toml`, `index.toml`, and
