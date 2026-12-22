@@ -4,7 +4,7 @@ Your server ran fine for a week, then started eating RAM and stuttering. Which o
 
 ## How to find the leaking mod
 
-1. **Baseline.** Start the pack as it ships, open a world (or a dedicated server), and run a soak test: `/hh run chunks --iterations=5`. Expect **PASS**.
+1. **Baseline.** Start the pack as it ships, open a world (or a dedicated server), and run a soak test: `/hh run chunks`. Expect **PASS**. If the game has just started, run it twice: the first run still fills Minecraft's caches.
 2. **Add one suspect.** Copy one mod from your server into the pack's `mods` folder, restart, and replay the exact same run with `/hh rerun <run id>`.
 3. **Compare.** `/hh report diff <run A> <run B>` shows the change. A leaking mod flips the verdict to **SUSPICIOUS** and the retained-memory slope jumps. Spark's flame graph shows where the tick time went.
 
@@ -28,7 +28,7 @@ The optimizers were picked because they change performance, not behavior, so the
 ```
 /hh doctor
 /spark profiler start
-/hh run chunks --iterations=5 --batch=10 --radius=8 --strategy=spiral
+/hh run chunks
 /spark profiler stop
 /hh report show last
 ```
@@ -42,10 +42,9 @@ Other workloads: `/hh run entities` (mob farm swarms), `/hh run blockentities` (
 | 1.21.1 | Fabric 0.19.5 | 21 |
 | 1.20.1 | Fabric 0.16.10 | 17 or newer |
 | 1.18.2 | Fabric 0.15.11 | 17 or newer |
+| 1.16.5 | Fabric 0.15.11 | 8 or newer |
 
-A 1.16.5 version exists for dedicated servers on Java 17 or newer: install it from [GitHub](https://github.com/DurdeuVlad/heaphammer-diagnostics-pack) with packwiz. It is not offered here because the CurseForge app starts 1.16.5 on Java 8.
-
-Every version boots a real dedicated server with HeapHammer loaded in automated tests on each change and every week. HeapHammer is updated in the pack as soon as a new release is out.
+Every version boots a real dedicated server and runs a HeapHammer leak test in automated checks on each change and every week. HeapHammer is updated in the pack as soon as a new release is out.
 
 ## Good to know
 

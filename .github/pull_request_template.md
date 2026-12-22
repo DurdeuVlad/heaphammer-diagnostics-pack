@@ -10,7 +10,7 @@
 - 
 
 ## Verification Evidence
-<!-- Boot-test any affected version with Java 21 and paste the Done line or crash excerpt. -->
+<!-- Boot-test any affected version and paste the Done line or crash excerpt. -->
 <!-- A pack export that resolves is NOT evidence the server boots. -->
 
 ```text
@@ -26,7 +26,7 @@
 ## Checklist
 - [ ] My change follows the scope discipline in CONTRIBUTING.md §2.
 - [ ] I have run `packwiz refresh` and restored the `license` field if it was removed.
-- [ ] I have boot-tested any affected Minecraft version with Java 21.
+- [ ] I have boot-tested any affected Minecraft version (scripts/boot-smoke.sh).
 - [ ] I have updated `Testing.md` with the verification receipt.
 - [ ] I have updated `README.md` if the supported version list or commands changed.
 - [ ] All commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).

@@ -41,6 +41,13 @@ Durable decision log. Newest first. Status values: `decided`, `open`, `supersede
   IDs 10505737, 10505740, 10505745, 10505758 for 1.16.5, 1.18.2, 1.20.1,
   1.21.1). 1.2.4 makes `--explicit-gc=true` collect before each heap sample
   (heaphammer#184); before, large heaps reported false SUSPICIOUS verdicts.
+- **2026-12-22: moved to HeapHammer 1.3.0, pack version 1.1.0** (CurseForge file
+  IDs 10525286, 10525289, 10525291, 10525306 for 1.16.5, 1.18.2, 1.20.1,
+  1.21.1). The 1.16.5 jar is now Java 8 bytecode, so the CurseForge app (Java 8
+  for 1.16.5) can start it: CI boots 1.16.5 on Java 8 and CurseForge gets all
+  four versions. The boot job also runs `/hh run chunks` and needs a verdict,
+  because a jar that starts can still have a broken workload (HeapHammer 1.2.4
+  on 1.16.5 crashed the server on `/hh run entities`).
 - **1.20.1 Fabric Loader 0.15.11 -> 0.16.10.** The pinned Fabric API
   0.92.12+1.20.1 requires loader >=0.16.10; the earlier boot receipt used
   loader 0.19.5 from the local server fixture, so the mismatch with `pack.toml`

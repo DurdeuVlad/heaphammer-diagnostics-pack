@@ -105,8 +105,8 @@ The minimum verification is:
 
 1. Install the pack via `packwiz-installer-bootstrap` against a local
    `packwiz serve` instance.
-2. Boot a Fabric dedicated server with Java 21 (HeapHammer requires JAVA_21
-   mixin compatibility on all branches).
+2. Boot a Fabric dedicated server with Java 21, and with the Java the
+   CurseForge app uses: 8 for 1.16.5, 17 for 1.18.2 and 1.20.1.
 3. Confirm the log shows all six mods loading with no fatal errors.
 4. Confirm the server reaches `Done (...)! For help, type "help"`.
 5. Record the Java version, Fabric Loader version, mod versions, and the

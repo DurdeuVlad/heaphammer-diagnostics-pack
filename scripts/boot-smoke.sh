@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Install one pack exactly the way a server admin would (packwiz-installer pulling
 # every mod from CurseForge and checking its hash), boot a dedicated Fabric server,
-# and fail unless it reaches "Done" with the pinned HeapHammer version loaded.
+# and fail unless it reaches "Done" with the pinned HeapHammer version loaded and
+# HeapHammer completes a chunk run and an entity run with a report for each.
 # Usage: scripts/boot-smoke.sh packs/<mc> <workdir>
-# Needs: Java 21 on PATH (HeapHammer requests JAVA_21 mixins on every branch), packwiz, curl, python3.
+# Needs: the Java to test on PATH, packwiz, curl, python3.
 set -euo pipefail
 PACK_DIR="$(cd "$1" && pwd)"
 WORK="$(mkdir -p "$2" && cd "$2" && pwd)"
@@ -43,11 +44,29 @@ for _ in $(seq "$TIMEOUT"); do
   if ! kill -0 $SERVER_PID 2>/dev/null; then break; fi
   sleep 1
 done
-if [ $status -eq 0 ]; then echo stop >&3; wait $SERVER_PID || true; else kill $SERVER_PID 2>/dev/null || true; fi
+
+# A pack that boots can still have a broken workload, so run two and need their reports.
+runs=0
+run_and_wait() {
+  echo "$1" >&3
+  for _ in $(seq 300); do
+    kill -0 $SERVER_PID 2>/dev/null || return 1
+    if [ "$(grep -c 'Report saved successfully' server.log)" -gt "$runs" ]; then runs=$((runs + 1)); return 0; fi
+    sleep 1
+  done
+  return 1
+}
+if [ $status -eq 0 ]; then
+  run_and_wait "hh run chunks" && run_and_wait "hh run entities" || true
+  sleep 3
+fi
+if [ $status -eq 0 ] && kill -0 $SERVER_PID 2>/dev/null; then echo stop >&3; wait $SERVER_PID || true; else kill $SERVER_PID 2>/dev/null || true; fi
 cat server.log
 
 [ $status -eq 0 ] || { echo "::error::MC $MC server did not reach Done"; exit 1; }
 grep -Eq "^\s*- heaphammer $HH_VERSION\b" server.log || grep -Eq "heaphammer $HH_VERSION" server.log \
   || { echo "::error::MC $MC booted but HeapHammer $HH_VERSION is not in the loaded mod list"; exit 1; }
-echo "PASS: MC $MC reached Done with HeapHammer $HH_VERSION loaded"
+[ $runs -eq 2 ] || { echo "::error::MC $MC booted but only $runs of 2 HeapHammer runs gave a report"; exit 1; }
+grep -Ei 'PASS|SUSPICIOUS|INCONCLUSIVE|FAIL' server.log | grep -i 'hh\|heaphammer\|verdict' | cut -c1-300 || true
+echo "PASS: MC $MC reached Done with HeapHammer $HH_VERSION loaded and completed 2 runs"
 grep -m1 'Done (' server.log

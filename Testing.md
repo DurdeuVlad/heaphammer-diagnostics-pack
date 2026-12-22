@@ -27,9 +27,8 @@ command and read its output; do not infer a PASS from reading the config.
     `The requested compatibility level JAVA_21 could not be set. Level is
     not supported by the active JRE`. All versions were therefore
     verified under Java 21.
-  - MC 1.16.5 originally shipped on Java 8, but HeapHammer's
-    `gradle.properties` declares Java 17 and its mixin config requests
-    JAVA_21; the mod requires Java 21 at runtime.
+  - Update 2026-12-22: HeapHammer 1.3.0 needs only Java 8 on 1.16.5, 17 on
+    1.18.2 and 1.20.1, and 21 on 1.21.1. CI boots those combinations.
 - Network access to CurseForge (packwiz resolves mods from there). A
   CurseForge API key may be required for some `packwiz curseforge` operations
   per the packwiz docs; the add commands below were verified to resolve
