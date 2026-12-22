@@ -37,7 +37,7 @@ jobs:
           cp sharks/build/libs/*-forge.jar own/
           gh release download -R DurdeuVlad/heaphammer v1.3.0 -p 'heaphammer-1.20.1-forge-*.jar' -D own
           gh release download -R DurdeuVlad/GatehouseMC v1.3.1 -p 'gatehousemc-forge-mc1.20.1-*.jar' -D own
-          gh release download -R DurdeuVlad/create-contour v0.5.0-alpha-mc1.20.1 -p '*.jar' -D own
+          gh release download -R DurdeuVlad/create-contour v1.0.1-mc1.20.1 -p '*.jar' -D own
           python3 compat/fetch_mods.py compat/mods-1.20.1-forge.txt 1.20.1 forge srv/mods
           while read -r g; do [ -z "$g" ] || rm -fv srv/mods/$g; done < compat/exclude.txt
           cp own/*.jar srv/mods/
