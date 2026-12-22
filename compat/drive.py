@@ -46,6 +46,23 @@ def census(tag):
           "Brain", count("net.minecraft.world.entity.ai.Brain"),
           "LevelChunk", count("net.minecraft.world.level.chunk.LevelChunk"),
           "ServerPlayer", count("net.minecraft.server.level.ServerPlayer"))
+    rows = {}
+    for n, size, cls in re.findall(r"^\s*\d+:\s+(\d+)\s+(\d+)\s+(\S+)", t, re.M):
+        cls = re.sub(r"0x[0-9a-f]+", "", cls)
+        old = rows.get(cls, (0, 0))
+        rows[cls] = (old[0] + int(n), old[1] + int(size))
+    return rows
+
+
+def growth(before, after, logins):
+    """Name what a login test left behind: the biggest growth, and every class that grew once or a few times per login."""
+    diff = {c: (v[0] - before.get(c, (0, 0))[0], v[1] - before.get(c, (0, 0))[1]) for c, v in after.items()}
+    for c, (n, size) in sorted(diff.items(), key=lambda e: -e[1][1])[:25]:
+        print(f"GREW {size / 1e6:8.2f} MB {n:+9d} {c}")
+    plain = ("java.", "jdk.", "[", "sun.", "it.unimi", "com.google")
+    steady = [(n, c) for c, (n, _) in diff.items() if not c.startswith(plain) and n >= logins * 0.8]
+    for n, c in sorted(steady, key=lambda e: abs(e[0] - logins))[:40]:
+        print(f"PER LOGIN {n / logins:7.2f} {c}")
 
 
 def content():
@@ -111,9 +128,11 @@ for name, cmd in {
     "chunks": "run chunks --center=300,300",
     "blockentities": "run blockentities --center=4800,4800",
     "entities": "run entities --center=4800,4800",
-    "players": "run players",
-    "players in groups": "run players --cohort=true --logins-per-cycle=5",
 }.items():
     experiment(cmd)
     census(name)
+experiment("run players")
+start = census("players")
+experiment("run players --cohort=true --logins-per-cycle=5 --iterations=20")
+growth(start, census("100 logins in groups"), 100)
 print("CMD forge tps ->", rc("forge tps")[-120:])
