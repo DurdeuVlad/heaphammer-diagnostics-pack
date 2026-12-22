@@ -93,10 +93,13 @@ def experiment(cmd):
             print("TIMEOUT", rc("hh status"))
             return
         time.sleep(5)
+    time.sleep(6)  # the report is written in the background after the run leaves the status list
     reports = glob.glob(SRV + "/heaphammer/reports/*.json")
     if reports:
         d = json.load(open(max(reports, key=os.path.getmtime)))
         print("RESULT", d.get("status"), d.get("detection", {}).get("rationale"))
+        for warning in d.get("warnings", [])[:4]:
+            print("WARNING", str(warning)[:600])
 
 
 for c in ("list", "forge tps", "gatehouse", "gatehouse status", "hh"):
