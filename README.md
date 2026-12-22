@@ -14,16 +14,15 @@ chosen, and [Milestones.md](Milestones.md) for what "done" looks like.
 
 | MC Version | Fabric Loader | Java | Pack directory |
 |---|---|---|---|
-| 1.16.5 | 0.15.11+ | 17+ | `packs/1.16.5/` |
+| 1.16.5 | 0.15.11+ | 8+ | `packs/1.16.5/` |
 | 1.18.2 | 0.15.11+ | 17+ | `packs/1.18.2/` |
 | 1.20.1 | 0.16.10+ | 17+ | `packs/1.20.1/` |
 | 1.21.1 | 0.19.5 | 21 | `packs/1.21.1/` |
 
-CI boots every pack on Java 21, and 1.18.2 and 1.20.1 also on Java 17 (the
-Java the CurseForge app uses for them). HeapHammer before 1.2.3 required Java
-21 on every version. On CurseForge (project 1891840) the pack ships for
-1.18.2, 1.20.1 and 1.21.1; 1.16.5 is GitHub-only because the CurseForge app
-launches 1.16.5 on Java 8.
+CI boots every pack on Java 21 and also on the Java the CurseForge app uses
+for it: Java 8 for 1.16.5, Java 17 for 1.18.2 and 1.20.1. After the boot it
+runs `/hh run chunks` and fails if HeapHammer gives no verdict. On CurseForge
+(project 1891840) the pack ships for all four versions.
 
 Forge versions (1.7.10, 1.12.2) are not supported — the optimizer mods
 (Lithium, Krypton, FerriteCore) are Fabric-only (see Decision.md D-003,
@@ -49,10 +48,13 @@ feature mod. Per-version mod versions are recorded in each
 ```
 /hh doctor
 /spark profiler start
-/hh run chunks --iterations=5 --batch=10 --radius=8 --strategy=spiral
+/hh run chunks
 /spark profiler stop
-/hh report show last
 ```
+
+The verdict appears in the console and in every operator's chat after a minute
+or two; `/hh report show last` prints it again. Right after a server start, run
+the test twice: Minecraft still fills its caches during the first run.
 
 Read the HeapHammer verdict (PASS / PASS (plateau) / SUSPICIOUS) alongside
 the Spark flame graph/heap summary for the same window. If you're chasing a
@@ -98,9 +100,3 @@ HeapHammer 1.0.0). Since 2026-12-20 the pack ships 4 versions (1.16.5,
 and 1.21.4 were dropped (Decision.md). See
 [Milestones.md](Milestones.md) and [Testing.md](Testing.md) for per-version
 verification receipts.
-
-**Known caveat (1.16.5):** the published HeapHammer 1.16.5 jar does not
-bundle `slf4j-api`, which Minecraft 1.16.5 does not ship. The pack
-metadata is correct, but the 1.16.5 pack should not be published until
-HeapHammer 1.16.5 ships a jar that bundles slf4j-api (see Testing.md for
-details).

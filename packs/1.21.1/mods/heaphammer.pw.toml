@@ -1,13 +1,13 @@
 name = "HeapHammer"
-filename = "heaphammer-1.21.1-fabric-1.2.4.jar"
+filename = "heaphammer-1.21.1-fabric-1.3.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "82856fea9ef98118993eca9425f74bc02f1d3b95"
+hash = "2afe41539b3fc5243129305ef6fef8e35a708540"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 10505758
+file-id = 10525306
 project-id = 1687734
