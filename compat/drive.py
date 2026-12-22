@@ -43,6 +43,7 @@ def census(tag):
     count = lambda c: (re.search(r"(\d+)\s+\d+\s+" + re.escape(c) + r"[ \n]", t) or [0, "0"])[1]
     total = re.search(r"Total\s+\d+\s+(\d+)", t)
     print(f"CENSUS {tag}: {int(total[1]) // 10**6 if total else '?'} MB,",
+          "alive", re.sub(r"\D+", " ", rc("execute if entity @e")).strip() or "0",
           "Brain", count("net.minecraft.world.entity.ai.Brain"),
           "LevelChunk", count("net.minecraft.world.level.chunk.LevelChunk"),
           "ServerPlayer", count("net.minecraft.server.level.ServerPlayer"))
@@ -128,6 +129,8 @@ for name, cmd in {
     "chunks": "run chunks --center=300,300",
     "blockentities": "run blockentities --center=4800,4800",
     "entities": "run entities --center=4800,4800",
+    # Four times the batch: a real leak grows with it, warm-up does not.
+    "entities, batch 160": "run entities --center=4800,4800 --batch=160",
 }.items():
     experiment(cmd)
     census(name)
