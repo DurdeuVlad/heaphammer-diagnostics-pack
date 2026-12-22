@@ -103,12 +103,12 @@ for c in ("list", "forge tps", "gatehouse", "gatehouse status", "hh"):
     print("CMD", c, "->", rc(c)[:400].replace("\n", " | "))
 content()
 census("start")
-gc = "--explicit-gc=true --warmup=2"
+# HeapHammer 1.3.0 picks trustworthy settings itself: 8 cycles, a full GC before each reading.
 for name, cmd in {
-    "chunks": f"run chunks --iterations=8 --batch=25 --radius=10 --center=300,300 {gc}",
-    "blockentities": f"run blockentities --iterations=8 --batch=40 --center=4800,4800 {gc}",
-    "entities": f"run entities --iterations=12 --batch=60 --radius=48 --center=4800,4800 {gc}",
-    "players": f"run players --logins-per-cycle=5 --iterations=8 --actions=join,quit {gc}",
+    "chunks": "run chunks --center=300,300",
+    "blockentities": "run blockentities --center=4800,4800",
+    "entities": "run entities --center=4800,4800",
+    "players": "run players",
 }.items():
     experiment(cmd)
     census(name)

@@ -23,6 +23,17 @@ jobs:
           repository: DurdeuVlad/dwurdy-sharks
           ref: "1.20.1"
           path: sharks
+      - uses: actions/checkout@v4
+        with:
+          repository: DurdeuVlad/heaphammer
+          ref: port/1.3.0-1.20.1
+          path: heaphammer
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build HeapHammer 1.3.0 for 1.20.1 Forge
+        run: cd heaphammer/loaders/forge && chmod +x ../../gradlew && ../../gradlew assemble --no-daemon -q && ls -l build/libs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -35,9 +46,9 @@ jobs:
         run: |
           mkdir -p own srv/mods
           cp sharks/build/libs/*-forge.jar own/
-          gh release download -R DurdeuVlad/heaphammer v1.2.4 -p 'heaphammer-1.20.1-forge-*.jar' -D own
-          # 1.3.0 release candidate from Gatehouse CI; go back to 'gh release download' once it is out.
-          gh run download 50929677781 -R DurdeuVlad/GatehouseMC -n gatehousemc-forge-50929677781 -D gatehouse
+          find heaphammer/loaders/forge/build/libs -name '*.jar' ! -name '*sources*' ! -name '*dev*' -exec cp -v {} own/ \;
+          # Gatehouse 1.3.0 from its main branch; go back to 'gh release download' once it is out.
+          gh run download 51048394861 -R DurdeuVlad/GatehouseMC -n gatehousemc-forge-51048394861 -D gatehouse
           find gatehouse -name 'gatehousemc-forge-mc1.20.1-*.jar' ! -name '*sources*' -exec cp -v {} own/ \;
           gh release download -R DurdeuVlad/create-contour v0.5.0-alpha-mc1.20.1 -p '*.jar' -D own
           python3 compat/fetch_mods.py compat/mods-1.20.1-forge.txt 1.20.1 forge srv/mods
