@@ -112,6 +112,7 @@ for name, cmd in {
     "blockentities": "run blockentities --center=4800,4800",
     "entities": "run entities --center=4800,4800",
     "players": "run players",
+    "players in groups": "run players --cohort=true --logins-per-cycle=5",
 }.items():
     experiment(cmd)
     census(name)
