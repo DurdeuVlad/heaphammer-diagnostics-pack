@@ -129,8 +129,8 @@ for name, cmd in {
     "chunks": "run chunks --center=300,300",
     "blockentities": "run blockentities --center=4800,4800",
     "entities": "run entities --center=4800,4800",
-    # Four times the batch: a real leak grows with it, warm-up does not.
-    "entities, batch 160": "run entities --center=4800,4800 --batch=160",
+    # Three times the batch (the ceiling is 128): a real leak grows with it, warm-up does not.
+    "entities, batch 120": "run entities --center=4800,4800 --batch=120",
 }.items():
     experiment(cmd)
     census(name)
