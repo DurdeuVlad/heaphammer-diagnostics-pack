@@ -71,7 +71,7 @@ lets-do-vinery
 bountiful
 carry-on
 corpse
-corail-tombstone
+# corail-tombstone: 9.1.5 creates a FakePlayer on every login and never frees it (about 1 MB each, 2026-12-22)
 travelersbackpack
 ecologics
 serene-seasons
