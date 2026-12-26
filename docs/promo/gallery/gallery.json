@@ -1,7 +1,52 @@
 [
- {"file": "01-suspicious.jpg", "title": "A leak shows up as SUSPICIOUS", "description": "Memory that climbs every cycle gets a slope, an R² and a replay line. This run: +13.35 MB per cycle in 15 seconds."},
- {"file": "02-entities.jpg", "title": "Soak tests with real workloads", "description": "HeapHammer spawns seeded mob swarms, block entities and chunk loads, then checks what memory stays behind."},
- {"file": "03-diff.jpg", "title": "Before and after, side by side", "description": "/hh report diff compares two runs, so you see exactly what one added mod changed."},
- {"file": "04-doctor.jpg", "title": "Ready check before you test", "description": "/hh doctor shows server status, loaded chunks and any test tickets still held, before you start a run."},
- {"file": "05-histogram.jpg", "title": "See which classes pile up", "description": "/hh diagnostics histogram lists the top 10 classes by memory, so you can see what keeps piling up."}
+ {
+  "file": "01-memory.jpg",
+  "title": "What a memory leak looks like",
+  "description": "Your server fills up with things a mod forgot to let go of, until it crashes. This pack has everything to find out if that happens on yours, HeapHammer included. The tank is a model built for this picture."
+ },
+ {
+  "file": "02-suspicious.jpg",
+  "title": "SUSPICIOUS: something stays in memory",
+  "description": "The result says what was left behind, for example 10 of 10 iron golems. Here with a leaking test mod."
+ },
+ {
+  "file": "03-mobs.jpg",
+  "title": "One command, a swarm of mobs",
+  "description": "/hh run entities adds mobs, removes them, and does it again while it watches the memory."
+ },
+ {
+  "file": "04-machines.jpg",
+  "title": "Test your machines",
+  "description": "/hh run blockentities places block entities, lets them run and takes them away again."
+ },
+ {
+  "file": "05-pass.jpg",
+  "title": "PASS: the memory stays clean",
+  "description": "Take mods out, test again, and see when the leak is gone. This run took 28 seconds."
+ },
+ {
+  "file": "06-players.jpg",
+  "title": "Test players that join and leave",
+  "description": "/hh run players checks what your mods keep after somebody logs off."
+ },
+ {
+  "file": "07-mods.jpg",
+  "title": "Which one of your mods is it?",
+  "description": "Think of every block as a mod. HeapHammer helps you narrow it down, one test at a time."
+ },
+ {
+  "file": "08-diff.jpg",
+  "title": "Prove which change caused it",
+  "description": "/hh report diff compares two runs: +0.13 MB per cycle without the leaking mod, +13.35 with it."
+ },
+ {
+  "file": "09-histogram.jpg",
+  "title": "See what fills the memory",
+  "description": "/hh diagnostics histogram lists the biggest classes. /hh diagnostics heapdump writes a file for MAT or JProfiler."
+ },
+ {
+  "file": "10-status.jpg",
+  "title": "Watch a run live",
+  "description": "/hh status shows the test, its phase and how far it is."
+ }
 ]
