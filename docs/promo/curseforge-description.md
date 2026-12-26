@@ -1,3 +1,5 @@
+![HeapHammer Diagnostics Pack](https://media.forgecdn.net/attachments/2505/40/diagnostics-pack-banner-26-3-jpg.jpg)
+
 # Find which mod leaks memory or lags your server
 
 Your server ran fine for a week, then started eating RAM and stuttering. Which of your 200 mods did it? **HeapHammer Diagnostics Pack** gives you the tools to find out in minutes instead of waiting days for it to happen again: a leak detector, a profiler and a small set of safe optimizers, tested together on every supported version.
