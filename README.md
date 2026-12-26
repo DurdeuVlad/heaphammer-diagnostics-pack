@@ -52,8 +52,8 @@ feature mod. Per-version mod versions are recorded in each
 /spark profiler stop
 ```
 
-The verdict appears in the console and in every operator's chat after a minute
-or two; `/hh report show last` prints it again. Right after a server start, run
+The verdict appears in the console and in the chat of everyone who may use
+`/hh` after a minute or two; `/hh report show last` prints it again. Right after a server start, run
 the test twice: Minecraft still fills its caches during the first run.
 
 Read the HeapHammer verdict (PASS / PASS (plateau) / SUSPICIOUS) alongside

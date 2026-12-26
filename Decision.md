@@ -48,6 +48,12 @@ Durable decision log. Newest first. Status values: `decided`, `open`, `supersede
   four versions. The boot job also runs `/hh run chunks` and needs a verdict,
   because a jar that starts can still have a broken workload (HeapHammer 1.2.4
   on 1.16.5 crashed the server on `/hh run entities`).
+- **2026-12-26: moved to HeapHammer 1.3.1, pack version 1.1.1** (CurseForge file
+  IDs 10604429, 10604435, 10604426, 10604460 for 1.16.5, 1.18.2, 1.20.1,
+  1.21.1). 1.3.1 stops the login test from reporting a clean server as
+  SUSPICIOUS and makes LuckPerms `heaphammer.*` permissions count on Fabric.
+  1.3.1 also runs on Minecraft 26.1.2 and 26.3; packs for those versions are not
+  part of this change.
 - **1.20.1 Fabric Loader 0.15.11 -> 0.16.10.** The pinned Fabric API
   0.92.12+1.20.1 requires loader >=0.16.10; the earlier boot receipt used
   loader 0.19.5 from the local server fixture, so the mismatch with `pack.toml`
