@@ -18,11 +18,18 @@ chosen, and [Milestones.md](Milestones.md) for what "done" looks like.
 | 1.18.2 | 0.15.11+ | 17+ | `packs/1.18.2/` |
 | 1.20.1 | 0.16.10+ | 17+ | `packs/1.20.1/` |
 | 1.21.1 | 0.19.5 | 21 | `packs/1.21.1/` |
+| 26.1.2 | 0.19.5 | 25 | `packs/26.1.2/` |
+| 26.3 | 0.19.5 | 25 | `packs/26.3/` |
 
-CI boots every pack on Java 21 and also on the Java the CurseForge app uses
-for it: Java 8 for 1.16.5, Java 17 for 1.18.2 and 1.20.1. After the boot it
-runs `/hh run chunks` and fails if HeapHammer gives no verdict. On CurseForge
-(project 1891840) the pack ships for all four versions.
+CI boots every pack on the Java that Minecraft asks for, which is also the one
+the CurseForge app uses: Java 8 for 1.16.5, 17 for 1.18.2 and 1.20.1, 21 for
+1.21.1, and 25 for 26.1.2 and 26.3. The three oldest packs also boot on Java 21.
+After the boot it runs `/hh run chunks` and `/hh run entities` and fails if
+either gives no report. On CurseForge (project 1891840) the pack ships for all
+six versions.
+
+The packs for 26.1.2 and 26.3 are new in pack version 1.2.0. The four older
+packs did not change and stay at 1.1.1.
 
 Forge versions (1.7.10, 1.12.2) are not supported — the optimizer mods
 (Lithium, Krypton, FerriteCore) are Fabric-only (see Decision.md D-003,
@@ -40,7 +47,8 @@ D-004 supersession).
 
 All five mods plus Fabric API are present in every version's pack. Fabric
 API is a required platform dependency, not an additional user-facing
-feature mod. Per-version mod versions are recorded in each
+feature mod. No mod had to be left out for 26.1.2 or 26.3. Spark is a beta file
+there, because its author has published only betas for those versions. Per-version mod versions are recorded in each
 `packs/<version>/mods/*.pw.toml`.
 
 ## Soak-test workflow
@@ -97,6 +105,7 @@ workflow produced both a HeapHammer verdict and a Spark profile. M3
 multi-version expansion complete (6 versions boot-verified under Java 21 on
 HeapHammer 1.0.0). Since 2026-12-20 the pack ships 4 versions (1.16.5,
 1.18.2, 1.20.1, 1.21.1), the Fabric lines HeapHammer still releases; 1.19.2
-and 1.21.4 were dropped (Decision.md). See
+and 1.21.4 were dropped (Decision.md). On 2026-12-26 packs for 26.1.2 and 26.3
+were added, so there are 6 again. See
 [Milestones.md](Milestones.md) and [Testing.md](Testing.md) for per-version
 verification receipts.

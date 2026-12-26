@@ -15,6 +15,8 @@ body:
       options:
         - "1.21.4"
         - "1.21.1"
+        - "26.1.2"
+        - "26.3"
         - "1.20.1"
         - "1.19.2"
         - "1.18.2"
@@ -26,7 +28,7 @@ body:
     id: environment
     attributes:
       label: "Environment Details"
-      description: "Fabric Loader version, Java version (must be Java 21 for HeapHammer), OS, server type"
+      description: "Fabric Loader version, Java version (1.16.5: 8 or newer, 1.18.2 and 1.20.1: 17 or newer, 1.21.1: 21, 26.x: 25), OS, server type"
       placeholder: "Fabric Loader 0.19.5, Eclipse Temurin JDK 21, Windows/Linux, Dedicated Server"
     validations:
       required: true

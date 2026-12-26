@@ -312,3 +312,34 @@ server port (25585) to avoid conflicts. Java 21 (Eclipse Temurin
 - [x] Server-boot verification for 1.20.1 (PASS)
 - [x] Server-boot verification for 1.21.1 (PASS, M1)
 - [x] Server-boot verification for 1.21.4 (PASS)
+
+## Pack 1.2.0: 26.1.2 and 26.3 receipts (2026-12-26)
+
+Run on Linux with OpenJDK 25, Fabric Loader 0.19.5, a 2 GB heap and a flat world.
+The mods were the exact CurseForge files the pins name, checked by sha1. The "Pack
+checks" workflow repeats the install and the first two runs through
+packwiz-installer.
+
+| | 26.1.2 | 26.3 |
+|---|---|---|
+| HeapHammer | 1.3.1 | 1.3.1 |
+| Spark | 1.10.199 (beta) | 1.10.199 (beta) |
+| Lithium | 0.24.7 | 0.26.6 |
+| FerriteCore | 9.0.0 | 9.0.0 |
+| Krypton | 0.3.0 | 0.3.2 |
+| Fabric API | 0.155.5 | 0.170.0 |
+| Server start | `Done (1.353s)!` | `Done (1.526s)!` |
+| `/hh doctor` | `Server status: READY` | `Server status: READY` |
+| `/hh run chunks` | PASS, 0.02 MB/cycle | PASS, 0.02 MB/cycle |
+| `/hh run entities` | PASS, 0.49 MB/cycle | PASS, 0.44 MB/cycle |
+| `/hh run players`, one player online | PASS, 0.78 MB/cycle | PASS, 0.01 MB/cycle |
+| Spark profile over the first two runs | saved to a file | saved to a file |
+| Game client with this pack joins | yes | yes |
+| Vanilla client without mods joins | yes | yes |
+
+- Not tried: the import through the CurseForge app, and Spark's upload to
+  `spark.lucko.me` (the test machine could not reach it, so `--save-to-file` was
+  used).
+- On 26.3 Spark once printed a `NullPointerException` from
+  `MinecraftPlayerPingProvider` in the second before the server was ready (one of
+  two starts). It is harmless: the server started and profiling worked.

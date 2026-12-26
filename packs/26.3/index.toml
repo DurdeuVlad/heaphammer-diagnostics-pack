@@ -1,0 +1,31 @@
+hash-format = "sha256"
+
+[[files]]
+file = "mods/fabric-api.pw.toml"
+hash = "8ec13ff609c3592a28e167087603e86ab12dc7e3dc451ab35cde5759c04e1956"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "9ca046d9f6700d5af540f3d557eb356d5c8c5bc1007e6fe957168f7d4638c3c4"
+metafile = true
+
+[[files]]
+file = "mods/heaphammer.pw.toml"
+hash = "63ba2911f23ccc83821233ca15c7b5ba08cdbd9a7b3da36bc47b1d49ae0f3822"
+metafile = true
+
+[[files]]
+file = "mods/krypton.pw.toml"
+hash = "5443311b06b73b5b47362a31dc4792f58f3c6a4a78977a3eb60331948b7635f6"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "43b62189d2b4de3c2a5ebbc89dcf7e328b2932542f6e30ae5625dbb709a1996e"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "f7b2dc4230c5127d491fa9773fdcc965b82450994523ad7d2970483ee38808c4"
+metafile = true
