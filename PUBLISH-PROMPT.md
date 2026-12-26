@@ -4,8 +4,8 @@ This file used to hold a one-off browser publication prompt for pack 0.1.0
 (six versions, CurseForge and Modrinth, HeapHammer 1.0.0). It is superseded:
 
 - CurseForge is the only platform. Modrinth is not used.
-- The pack ships four versions (1.16.5, 1.18.2, 1.20.1, 1.21.1) on HeapHammer
-  1.2.2 or newer. 1.19.2 and 1.21.4 were dropped (Decision.md).
+- The pack ships six versions (1.16.5, 1.18.2, 1.20.1, 1.21.1, 26.1.2, 26.3) on
+  HeapHammer 1.3.1. 1.19.2 and 1.21.4 were dropped (Decision.md).
 - The 1.16.5 slf4j crash is fixed in HeapHammer 1.2.2.
 
 Current sources of truth:

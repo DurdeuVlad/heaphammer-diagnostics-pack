@@ -2,6 +2,27 @@
 
 Durable decision log. Newest first. Status values: `decided`, `open`, `superseded`.
 
+## Implementation addendum: 2026-12-26 (packs for 26.1.2 and 26.3, pack 1.2.0)
+
+- **Decision:** add `packs/26.1.2/` and `packs/26.3/` with the unchanged D-003 mod
+  set. HeapHammer has released for both since 1.3.1.
+- **All six mods have a CurseForge file for both versions**, so nothing is left
+  out. Spark has only beta files there. File IDs, 26.1.2 then 26.3: HeapHammer
+  10604428 and 10604441, Spark 10143612 (one file for both), Lithium 8533267 and
+  10135971, FerriteCore 7806040 (one file for both), Krypton 7963175 and 9015661,
+  Fabric API 10272765 and 10406630.
+- **Krypton stays in.** A HeapHammer 1.3.1 test had listed it as not starting on
+  26.1.2 inside a large pack of popular mods. In this pack Krypton 0.3.0 starts,
+  and real players can join (receipts in Testing.md).
+- **Fabric Loader 0.19.5** for both: Lithium 0.26.6 for 26.3 refuses anything
+  older, and 1.21.1 already uses it.
+- **Java 25.** Mojang's version files ask for it on both. The CurseForge app has
+  Java 25 since its release 1.296 ("Added Java 25 support to the app in
+  preparation for the upcoming Minecraft version"). The import through the app
+  itself was not tried.
+- **The four older packs stay at 1.1.1.** Nothing in them changed, and a new upload
+  would offer their users an update with no content.
+
 ## Implementation addendum: 2026-12-20 (drop 1.19.2 and 1.21.4)
 
 - **Decision:** remove `packs/1.19.2/` and `packs/1.21.4/`. The pack now ships

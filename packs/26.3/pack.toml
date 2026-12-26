@@ -1,0 +1,14 @@
+name = "HeapHammer Diagnostics Pack"
+author = "dwurdy"
+version = "1.2.0"
+pack-format = "packwiz:1.1.0"
+license = "LGPL-3.0-only"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "a7ebd5d645695a31c5d806fdd424d9cb689cdfdc5b4da0556fb256c093fe8ce0"
+
+[versions]
+fabric = "0.19.5"
+minecraft = "26.3"

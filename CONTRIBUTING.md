@@ -7,7 +7,7 @@ This is a curated Fabric modpack that bundles HeapHammer (a deterministic
 memory-leak/regression detector), Spark (CPU/tick/heap profiling), and a small
 optimizer set (Lithium, FerriteCore, Krypton) with Fabric API as a required
 platform dependency. The pack targets six Minecraft versions: 1.16.5, 1.18.2,
-1.19.2, 1.20.1, 1.21.1, and 1.21.4.
+1.20.1, 1.21.1, 26.1.2 and 26.3.
 
 Because this pack is a thin distribution layer over other people's mods, the
 contribution surface is different from a code project. Most contributions will
@@ -106,7 +106,8 @@ The minimum verification is:
 1. Install the pack via `packwiz-installer-bootstrap` against a local
    `packwiz serve` instance.
 2. Boot a Fabric dedicated server with Java 21, and with the Java the
-   CurseForge app uses: 8 for 1.16.5, 17 for 1.18.2 and 1.20.1.
+   CurseForge app uses: 8 for 1.16.5, 17 for 1.18.2 and 1.20.1. Minecraft 26.x
+   needs Java 25 and does not start on 21.
 3. Confirm the log shows all six mods loading with no fatal errors.
 4. Confirm the server reaches `Done (...)! For help, type "help"`.
 5. Record the Java version, Fabric Loader version, mod versions, and the
@@ -122,7 +123,7 @@ by the maintainer.
 - [ ] My change follows the scope discipline in §2.
 - [ ] I have run `packwiz refresh` and restored the `license` field if it was
       removed.
-- [ ] I have boot-tested any affected Minecraft version with Java 21 and
+- [ ] I have boot-tested any affected Minecraft version (Java 21, or 25 for 26.x) and
       attached the log excerpt showing the `Done` line.
 - [ ] I have updated `Testing.md` with the verification receipt.
 - [ ] I have updated `README.md` if the supported version list or commands
@@ -166,7 +167,9 @@ excuse for a broken pack or a scope violation.
 
 ## Releasing on CurseForge
 
-1. Bump `version` in every `packs/<mc>/pack.toml` and run `scripts/refresh-packs.sh`.
+1. Bump `version` in the `packs/<mc>/pack.toml` of every pack that changed and run
+   `scripts/refresh-packs.sh`. Packs that did not change keep their version and are
+   not uploaded again.
 2. Run `scripts/export-curseforge.sh` (or download the `curseforge-modpack-zips`
    artifact from the "Pack checks" run on `main`). It writes
    `dist/heaphammer-diagnostics-pack-<mc>-<version>.zip` and fails if a mod lacks

@@ -60,9 +60,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Java 21 boots every pack. The CurseForge app picks Mojang's javaVersion:
-        # 8 for 1.16.5, 17 for 1.18.2 and 1.20.1, so those packs must also boot
-        # on it for players who install through the app.
+        # Java 21 boots every pack up to 1.21.1. The CurseForge app picks Mojang's
+        # javaVersion: 8 for 1.16.5, 17 for 1.18.2 and 1.20.1, so those packs must
+        # also boot on it for players who install through the app. Minecraft 26.x
+        # needs Java 25 and does not start on 21.
         pack: ["1.16.5", "1.18.2", "1.20.1", "1.21.1"]
         java: ["21"]
         include:
@@ -72,6 +73,10 @@ jobs:
             java: "17"
           - pack: "1.20.1"
             java: "17"
+          - pack: "26.1.2"
+            java: "25"
+          - pack: "26.3"
+            java: "25"
     steps:
       - uses: actions/checkout@v4
         with:

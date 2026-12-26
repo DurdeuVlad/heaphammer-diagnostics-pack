@@ -39,6 +39,8 @@ Other workloads: `/hh run entities` (mob farm swarms), `/hh run blockentities` (
 
 | Minecraft | Loader | Java |
 | --- | --- | --- |
+| 26.3 | Fabric 0.19.5 | 25 |
+| 26.1.2 | Fabric 0.19.5 | 25 |
 | 1.21.1 | Fabric 0.19.5 | 21 |
 | 1.20.1 | Fabric 0.16.10 | 17 or newer |
 | 1.18.2 | Fabric 0.15.11 | 17 or newer |

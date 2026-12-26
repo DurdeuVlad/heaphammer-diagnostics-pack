@@ -3,7 +3,7 @@ from render import *
 H='/home/user/heaphammer/'; O='/tmp/promo/pack/out/'; C=H+'docs/promo/capture/crops/'
 BRAND=dict(name="HeapHammer Diagnostics Pack",short="Diagnostics Pack",accent="#ff5a3c",bg="#1b1e24",fg="#eef1f5",muted="#aab3c0",
   icon=O+'logo.png',eyebrow="Fabric modpack for server admins",tagline="Find which mod leaks memory or lags your server",
-  chips=["HeapHammer","Spark","Lithium","FerriteCore","Krypton","1.16.5 to 1.21.1"])
+  chips=["HeapHammer","Spark","Lithium","FerriteCore","Krypton","1.16.5 to 26.3"])
 # logo first (used by every card)
 logo_css=""".bg{position:absolute;inset:0;background:#2b353f}
 .img{position:absolute;left:36px;top:-14px;width:440px;height:440px;background:url(LOGOURI) center/contain no-repeat}
